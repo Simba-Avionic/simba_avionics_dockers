@@ -22,17 +22,19 @@ RUN apt-get update && \
     apt-get clean && \
     rm -rf /var/lib/apt/lists/*
 
-RUN pip3 install cpplint==1.6.1 pylint --break-system-packages
+RUN pip3 install --no-cache-dir cpplint==1.6.1 pylint --break-system-packages
 
-RUN curl -L https://github.com/bazelbuild/bazelisk/releases/latest/download/bazelisk-linux-amd64 -o /usr/local/bin/bazel \
-    && chmod +x /usr/local/bin/bazel \
-    # Pobieranie Buildifiera
-    && curl -L https://github.com/bazelbuild/buildtools/releases/latest/download/buildifier-linux-amd64 -o /usr/local/bin/buildifier \
-    && chmod +x /usr/local/bin/buildifier \
-    && curl -L https://github.com/bazelbuild/buildtools/releases/download/v8.5.1/buildozer-linux-amd64 -o /usr/local/bin/buildozer \
-    && chmod +x /usr/local/bin/buildozer \
-    # Czyszczenie cache apt, żeby obraz był lżejszy
-    && apt-get clean && rm -rf /var/lib/apt/lists/*
+# Pinned versions (BAZELISK_VERSION is passed by the release workflow).
+ARG BAZELISK_VERSION=1.28.1
+ARG BUILDTOOLS_VERSION=8.5.1
+# Set by BuildKit per target platform (amd64 / arm64).
+ARG TARGETARCH
+
+RUN ARCH="${TARGETARCH:-amd64}" \
+    && curl -fsSL "https://github.com/bazelbuild/bazelisk/releases/download/v${BAZELISK_VERSION}/bazelisk-linux-${ARCH}" -o /usr/local/bin/bazel \
+    && curl -fsSL "https://github.com/bazelbuild/buildtools/releases/download/v${BUILDTOOLS_VERSION}/buildifier-linux-${ARCH}" -o /usr/local/bin/buildifier \
+    && curl -fsSL "https://github.com/bazelbuild/buildtools/releases/download/v${BUILDTOOLS_VERSION}/buildozer-linux-${ARCH}" -o /usr/local/bin/buildozer \
+    && chmod +x /usr/local/bin/bazel /usr/local/bin/buildifier /usr/local/bin/buildozer
 
 ARG USERNAME=vscode
 ARG USER_UID=1000
