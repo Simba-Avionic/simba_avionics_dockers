@@ -79,8 +79,8 @@ jobs:
         push: true
         tags: ${{ steps.meta5.outputs.tags }}
         labels: ${{ steps.meta5.outputs.labels }}
-        cache-from: type=gha
-        cache-to: type=gha,mode=max
+        cache-from: type=gha,scope=latex
+        cache-to: type=gha,mode=max,scope=latex
 
 
     - name: Extract metadata (Latex Devcontainer)
@@ -100,8 +100,8 @@ jobs:
         push: true
         tags: ${{ steps.meta4.outputs.tags }}
         labels: ${{ steps.meta4.outputs.labels }}
-        cache-from: type=gha
-        cache-to: type=gha,mode=max
+        cache-from: type=gha,scope=latex_devcontainer
+        cache-to: type=gha,mode=max,scope=latex_devcontainer
 
     - name: Extract metadata (Docker action)
       id: meta2
@@ -122,8 +122,8 @@ jobs:
         labels: ${{ steps.meta2.outputs.labels }}
         build-args: |
           BAZELISK_VERSION=${{ env.BAZELISK_VERSION }}
-        cache-from: type=gha
-        cache-to: type=gha,mode=max
+        cache-from: type=gha,scope=docker-action
+        cache-to: type=gha,mode=max,scope=docker-action
 
     - name: Extract metadata (Github Action)
       id: meta
@@ -144,8 +144,8 @@ jobs:
         labels: ${{ steps.meta.outputs.labels }}
         build-args: |
           BAZELISK_VERSION=${{ env.BAZELISK_VERSION }}
-        cache-from: type=gha
-        cache-to: type=gha,mode=max
+        cache-from: type=gha,scope=github-action
+        cache-to: type=gha,mode=max,scope=github-action
 
     - name: Extract metadata (Devcontainer)
       id: meta3
@@ -166,8 +166,8 @@ jobs:
         labels: ${{ steps.meta3.outputs.labels }}
         build-args: |
           BAZELISK_VERSION=${{ env.BAZELISK_VERSION }}
-        cache-from: type=gha
-        cache-to: type=gha,mode=max
+        cache-from: type=gha,scope=devcontainer
+        cache-to: type=gha,mode=max,scope=devcontainer
 
     - name: Extract metadata (QEMU test)
       id: meta6
@@ -186,5 +186,5 @@ jobs:
         push: true
         tags: ${{ steps.meta6.outputs.tags }}
         labels: ${{ steps.meta6.outputs.labels }}
-        cache-from: type=gha
-        cache-to: type=gha,mode=max
+        cache-from: type=gha,scope=qemu-test
+        cache-to: type=gha,mode=max,scope=qemu-test
