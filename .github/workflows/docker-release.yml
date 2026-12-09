@@ -168,3 +168,23 @@ jobs:
           BAZELISK_VERSION=${{ env.BAZELISK_VERSION }}
         cache-from: type=gha
         cache-to: type=gha,mode=max
+
+    - name: Extract metadata (QEMU test)
+      id: meta6
+      uses: docker/metadata-action@v6
+      with:
+        images: ${{ env.REGISTRY }}/${{ github.repository }}/qemu-test
+        tags: |
+            type=raw,value=latest,enable={{is_default_branch}}
+            type=raw,value=${{ needs.release.outputs.new_release_version }}
+
+    - name: Build and push Docker image (QEMU test)
+      uses: docker/build-push-action@v7
+      with:
+        context: ./qemu_test
+        platforms: ${{ env.PLATFORMS }}
+        push: true
+        tags: ${{ steps.meta6.outputs.tags }}
+        labels: ${{ steps.meta6.outputs.labels }}
+        cache-from: type=gha
+        cache-to: type=gha,mode=max
