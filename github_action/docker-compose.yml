@@ -2,14 +2,16 @@ services:
   github-runner:
     build: .
     container_name: github-runner
+    # GH_RUNNER_TOKEN goes in .env (gitignored), see .env.example
+    env_file: .env
     environment:
       - GH_RUNNER_URL=https://github.com/Simba-Avionic
-      - GH_RUNNER_TOKEN=<>
       - GH_RUNNER_NAME=test-matik-pc
       - RUNNER_LABELS=self-hosted,bazel
     volumes:
-       - github-runner1-data:/runner 
+       # bazel/pip cache survives container restarts
+       - github-runner1-cache:/home/runner/.cache
     restart: unless-stopped
 
 volumes:
-  github-runner1-data:
+  github-runner1-cache:
